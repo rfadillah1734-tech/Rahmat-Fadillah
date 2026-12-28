@@ -107,4 +107,46 @@
             <path d="m16 10 5-3v10l-5-3v-4Z"/>
         </svg>
         @break
+
+    @case('search')
+        <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+        </svg>
+        @break
+
+    @case('tune')
+        <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h10m4 0h2M4 12h4m4 0h8M4 18h12m4 0h0"/>
+            <circle cx="16" cy="6" r="2"/>
+            <circle cx="10" cy="12" r="2"/>
+            <circle cx="18" cy="18" r="2"/>
+        </svg>
+        @break
+
+    @case('expand_more')
+        <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+        </svg>
+        @break
+
+    @case('search_off')
+        <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5M8.5 8.5l5 5m0-5-5 5"/>
+        </svg>
+        @break
+
+    @case('arrow_back')
+        <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5m6 6-6-6 6-6"/>
+        </svg>
+        @break
+
+    @case('description')
+        <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/>
+            <path d="M14 2v6h6M8 13h8M8 17h5"/>
+        </svg>
+        @break
 @endswitch

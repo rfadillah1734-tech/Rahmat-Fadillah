@@ -24,7 +24,7 @@
         <div class="md:col-span-4 flex flex-col gap-gutter-sm">
             <h3 class="font-label text-label-lg text-light-secondary-container">Layanan Akademik</h3>
             <ul class="flex flex-col gap-gutter-xs">
-                <li><a href="{{ route('home') }}#repositori" class="font-body text-body-md text-light-on-primary hover:underline">Repositori Perangkat Ajar</a></li>
+                <li><a href="{{ route('materials.index') }}" class="font-body text-body-md text-light-on-primary hover:underline">Repositori Perangkat Ajar</a></li>
                 <li><a href="{{ route('home') }}#login-admin" class="font-body text-body-md text-light-on-primary hover:underline">Login Admin</a></li>
             </ul>
         </div>

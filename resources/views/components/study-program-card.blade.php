@@ -1,7 +1,7 @@
 @props(['program', 'highlight' => true])
 
 <a
-    href="#program-studi"
+    href="{{ route('materials.index', ['prodi' => $program->slug]) }}"
     {{ $attributes->merge(['class' => 'h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary hover:bg-light-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change']) }}
 >
     <div class="flex flex-col gap-gutter-sm">

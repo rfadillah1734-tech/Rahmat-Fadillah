@@ -26,7 +26,7 @@
 
                 <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-gutter-sm sm:gap-gutter-md pt-gutter-xs">
                     <a
-                        href="#repositori"
+                        href="{{ route('materials.index') }}"
                         class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-secondary-container text-light-on-secondary-container hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary transition-opacity duration-state-change ease-state-change"
                     >
                         <x-icon name="folder_open" class="w-5 h-5" />
@@ -243,7 +243,7 @@
                 </div>
 
                 <a
-                    href="#repositori"
+                    href="{{ route('materials.index') }}"
                     class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary text-light-on-primary hover:bg-light-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shrink-0 self-start sm:self-auto"
                 >
                     <span class="font-label text-label-lg">Buka Semua Repositori</span>

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\StudyProgram;
 use App\Models\TeachingMaterial;
+use App\Support\SampleFileGenerator;
 use Illuminate\Database\Seeder;
 
 class TeachingMaterialSeeder extends Seeder
@@ -20,9 +21,8 @@ class TeachingMaterialSeeder extends Seeder
                 'type' => 'modul_ajar',
                 'semester' => 3,
                 'author' => 'Dr. Ratna Sari, M.Pd.',
-                'description' => 'Modul ajar lengkap untuk mata kuliah Kalkulus Diferensial dengan studi kasus pemodelan masalah nyata.',
+                'description' => 'Modul ajar lengkap untuk mata kuliah Kalkulus Diferensial pada Semester 3 dengan pendekatan pembelajaran berbasis masalah (Problem-Based Learning), mencakup konsep limit fungsi, kekontinuan, turunan, serta aplikasi laju perubahan.',
                 'file_path' => 'teaching-materials/modul-ajar-kalkulus-diferensial.pdf',
-                'file_size' => 2516582, // 2,4 MB
                 'download_count' => 1240,
                 'is_published' => true,
             ],
@@ -33,9 +33,8 @@ class TeachingMaterialSeeder extends Seeder
                 'type' => 'rpp',
                 'semester' => 5,
                 'author' => 'Budi Santoso, M.Kom.',
-                'description' => 'Rencana pelaksanaan pembelajaran 16 pertemuan berbasis proyek untuk desain antarmuka media ajar.',
+                'description' => 'Rencana pelaksanaan pembelajaran 16 pertemuan berbasis proyek untuk perancangan antarmuka media ajar interaktif, lengkap dengan capaian pembelajaran dan strategi evaluasi.',
                 'file_path' => 'teaching-materials/rpp-desain-interaksi-pendidikan.docx',
-                'file_size' => 880640, // 860 KB
                 'download_count' => 845,
                 'is_published' => true,
             ],
@@ -46,9 +45,8 @@ class TeachingMaterialSeeder extends Seeder
                 'type' => 'media',
                 'semester' => 2,
                 'author' => 'Dra. Siti Aminah, M.Hum.',
-                'description' => 'Slide presentasi interaktif cerita rakyat Nusantara untuk meningkatkan minat baca siswa kelas dasar.',
+                'description' => 'Slide presentasi interaktif cerita rakyat Nusantara untuk meningkatkan minat baca dan pemahaman literasi siswa sekolah dasar kelas awal.',
                 'file_path' => 'teaching-materials/media-literasi-sastra-nusantara.pptx',
-                'file_size' => 3250585, // 3,1 MB
                 'download_count' => 1092,
                 'is_published' => true,
             ],
@@ -59,10 +57,57 @@ class TeachingMaterialSeeder extends Seeder
                 'type' => 'asesmen',
                 'semester' => 4,
                 'author' => 'Dr. Ahmad Fauzi, M.Pd.',
-                'description' => 'Instrumen asesmen diagnostik beserta rubrik penilaian keterampilan analisis wacana akademik.',
+                'description' => 'Instrumen asesmen diagnostik beserta rubrik penilaian keterampilan analisis wacana akademik dan penerapan prinsip pragmatik.',
                 'file_path' => 'teaching-materials/asesmen-pragmatik-wacana.pdf',
-                'file_size' => 1153433, // 1,1 MB
                 'download_count' => 530,
+                'is_published' => true,
+            ],
+            [
+                'slug' => 'modul-ajar-logika-matematika-dan-teori-himpunan',
+                'study_program_slug' => 'pendidikan-matematika',
+                'title' => 'Modul Ajar Logika Matematika dan Teori Himpunan',
+                'type' => 'modul_ajar',
+                'semester' => 1,
+                'author' => 'Prof. Dr. Teguh Prakoso, M.Si.',
+                'description' => 'Pengantar logika proposisional, predikat, pembuktian matematis, dan operasi himpunan untuk mahasiswa semester awal.',
+                'file_path' => 'teaching-materials/modul-logika-matematika.pdf',
+                'download_count' => 1890,
+                'is_published' => true,
+            ],
+            [
+                'slug' => 'rpp-pengembangan-aplikasi-pembelajaran-web',
+                'study_program_slug' => 'pendidikan-teknologi-informasi',
+                'title' => 'RPP Pengembangan Aplikasi Pembelajaran Web',
+                'type' => 'rpp',
+                'semester' => 6,
+                'author' => 'Rina Kusuma, M.T.',
+                'description' => 'Rencana pelaksanaan pembelajaran praktikum pengembangan web pendidikan menggunakan arsitektur modern dan pengujian aksesibilitas.',
+                'file_path' => 'teaching-materials/rpp-aplikasi-pembelajaran-web.docx',
+                'download_count' => 712,
+                'is_published' => true,
+            ],
+            [
+                'slug' => 'media-simulasi-pembelajaran-tematik-kelas-rendah',
+                'study_program_slug' => 'pendidikan-guru-sekolah-dasar',
+                'title' => 'Media Pembelajaran Tematik Ekosistem untuk Kelas Rendah',
+                'type' => 'media',
+                'semester' => 7,
+                'author' => 'Dewi Lestari, M.Pd.',
+                'description' => 'Presentasi visual bergambar mengenai ekosistem dan interaksi makhluk hidup untuk mendukung praktik mengajar mahasiswa PGSD.',
+                'file_path' => 'teaching-materials/media-tematik-ekosistem.pptx',
+                'download_count' => 640,
+                'is_published' => true,
+            ],
+            [
+                'slug' => 'asesmen-sumatif-penulisan-artikel-ilmiah',
+                'study_program_slug' => 'pendidikan-bahasa-indonesia',
+                'title' => 'Asesmen Sumatif Penulisan Artikel Ilmiah',
+                'type' => 'asesmen',
+                'semester' => 8,
+                'author' => 'Dr. Hendri Saputra, M.Hum.',
+                'description' => 'Pedoman penskoran, lembar validasi sejawat, dan rubrik evaluasi penulisan artikel ilmiah mahasiswa tingkat akhir.',
+                'file_path' => 'teaching-materials/asesmen-artikel-ilmiah.pdf',
+                'download_count' => 415,
                 'is_published' => true,
             ],
             [
@@ -72,9 +117,8 @@ class TeachingMaterialSeeder extends Seeder
                 'type' => 'modul_ajar',
                 'semester' => 6,
                 'author' => 'Rina Kusuma, M.T.',
-                'description' => 'Berkas contoh berstatus draf — tidak boleh tampil di halaman publik.',
+                'description' => 'Berkas contoh berstatus draf — tidak boleh tampil atau diunduh publik.',
                 'file_path' => 'teaching-materials/draf-evaluasi-pembelajaran-digital.pdf',
-                'file_size' => 1572864, // 1,5 MB
                 'download_count' => 0,
                 'is_published' => false,
             ],
@@ -86,6 +130,13 @@ class TeachingMaterialSeeder extends Seeder
                 continue;
             }
 
+            $fileSize = SampleFileGenerator::ensure(
+                $item['file_path'],
+                $item['title'],
+                $item['author'],
+                $item['description'],
+            );
+
             TeachingMaterial::query()->updateOrCreate(
                 ['slug' => $item['slug']],
                 [
@@ -96,7 +147,7 @@ class TeachingMaterialSeeder extends Seeder
                     'author' => $item['author'],
                     'description' => $item['description'],
                     'file_path' => $item['file_path'],
-                    'file_size' => $item['file_size'],
+                    'file_size' => $fileSize,
                     'download_count' => $item['download_count'],
                     'is_published' => $item['is_published'],
                 ],
