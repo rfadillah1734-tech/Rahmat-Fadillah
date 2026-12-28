@@ -6,7 +6,7 @@
 .gitattributes
 vendor
 node_modules
-public/build
+public/index.php
 storage/logs/*
 storage/framework/views/*
 storage/framework/cache/*
