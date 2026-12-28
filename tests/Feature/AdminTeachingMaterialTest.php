@@ -25,7 +25,7 @@ class AdminTeachingMaterialTest extends TestCase
             'admin.password' => 'kata-sandi-rahasia',
         ]);
 
-        Storage::fake(TeachingMaterial::FILE_DISK);
+        Storage::fake(TeachingMaterial::fileDisk());
     }
 
     private function loginAsAdmin(): void
@@ -39,9 +39,9 @@ class AdminTeachingMaterialTest extends TestCase
     private function fakeUpload(string $name, string $extension): UploadedFile
     {
         $samplePath = 'pengujian/sampel.'.$extension;
-        $content = SampleFileGenerator::ensure($samplePath, 'Judul Uji', 'Penulis Uji');
+        $content = SampleFileGenerator::ensure($samplePath, 'Judul Uji', 'Penulis Uji', '', TeachingMaterial::fileDisk());
 
-        return UploadedFile::fake()->createWithContent($name, (string) Storage::disk(TeachingMaterial::FILE_DISK)->get($samplePath));
+        return UploadedFile::fake()->createWithContent($name, (string) Storage::disk(TeachingMaterial::fileDisk())->get($samplePath));
     }
 
     public function test_guest_cannot_open_admin_pages(): void
@@ -89,7 +89,7 @@ class AdminTeachingMaterialTest extends TestCase
         $material = TeachingMaterial::query()->where('slug', 'modul-ajar-statistika-pendidikan')->firstOrFail();
         $this->assertTrue($material->is_published);
         $this->assertSame(0, $material->download_count);
-        Storage::disk(TeachingMaterial::FILE_DISK)->assertExists($material->file_path);
+        Storage::disk(TeachingMaterial::fileDisk())->assertExists($material->file_path);
 
         $this->get(route('materials.show', $material->slug))->assertStatus(200);
         $this->get(route('admin.materials.edit', $material))->assertStatus(200)->assertSee('Ubah Perangkat Ajar');
@@ -124,15 +124,15 @@ class AdminTeachingMaterialTest extends TestCase
 
         $material->refresh();
         $this->assertNotSame($oldPath, $material->file_path);
-        Storage::disk(TeachingMaterial::FILE_DISK)->assertExists($material->file_path);
-        Storage::disk(TeachingMaterial::FILE_DISK)->assertMissing($oldPath);
+        Storage::disk(TeachingMaterial::fileDisk())->assertExists($material->file_path);
+        Storage::disk(TeachingMaterial::fileDisk())->assertMissing($oldPath);
 
         $newPath = $material->file_path;
         $this->delete(route('admin.materials.destroy', $material))
             ->assertRedirect(route('admin.dashboard'));
 
         $this->assertDatabaseMissing('teaching_materials', ['id' => $material->id]);
-        Storage::disk(TeachingMaterial::FILE_DISK)->assertMissing($newPath);
+        Storage::disk(TeachingMaterial::fileDisk())->assertMissing($newPath);
     }
 
     public function test_upload_validation_accepts_docx_and_pptx_and_rejects_invalid_files(): void

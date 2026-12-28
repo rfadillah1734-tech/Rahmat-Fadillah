@@ -27,7 +27,11 @@ class AdminTeachingMaterialController extends Controller
     {
         $data = $request->validated();
         $uploadedFile = $request->file('file');
-        $path = $uploadedFile->store('teaching-materials', TeachingMaterial::FILE_DISK);
+        $path = $uploadedFile->store('teaching-materials', TeachingMaterial::fileDisk());
+
+        if (! is_string($path) || $path === '') {
+            abort(500, 'Berkas perangkat ajar gagal disimpan.');
+        }
 
         TeachingMaterial::query()->create([
             'study_program_id' => $data['study_program_id'],
@@ -68,14 +72,20 @@ class AdminTeachingMaterialController extends Controller
         $oldPath = $material->file_path;
         if ($request->hasFile('file')) {
             $uploadedFile = $request->file('file');
-            $changes['file_path'] = $uploadedFile->store('teaching-materials', TeachingMaterial::FILE_DISK);
+            $newPath = $uploadedFile->store('teaching-materials', TeachingMaterial::fileDisk());
+
+            if (! is_string($newPath) || $newPath === '') {
+                abort(500, 'Berkas perangkat ajar gagal disimpan.');
+            }
+
+            $changes['file_path'] = $newPath;
             $changes['file_size'] = $uploadedFile->getSize();
         }
 
         $material->update($changes);
 
         if (isset($changes['file_path']) && $changes['file_path'] !== $oldPath) {
-            Storage::disk(TeachingMaterial::FILE_DISK)->delete($oldPath);
+            Storage::disk(TeachingMaterial::fileDisk())->delete($oldPath);
         }
 
         return redirect()->route('admin.dashboard')
@@ -86,7 +96,7 @@ class AdminTeachingMaterialController extends Controller
     {
         $path = $material->file_path;
         $material->delete();
-        Storage::disk(TeachingMaterial::FILE_DISK)->delete($path);
+        Storage::disk(TeachingMaterial::fileDisk())->delete($path);
 
         return redirect()->route('admin.dashboard')
             ->with('status', 'Perangkat ajar berhasil dihapus.');

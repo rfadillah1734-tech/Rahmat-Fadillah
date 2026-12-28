@@ -1,0 +1,44 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "version": 2,
+    "framework": null,
+    "buildCommand": null,
+    "outputDirectory": null,
+    "regions": [
+        "hnd1"
+    ],
+    "functions": {
+        "api/index.php": {
+            "runtime": "vercel-php@0.7.4",
+            "memory": 1024,
+            "maxDuration": 30
+        }
+    },
+    "rewrites": [
+        {
+            "source": "/(.*)",
+            "destination": "/api/index.php"
+        }
+    ],
+    "env": {
+        "APP_ENV": "production",
+        "APP_DEBUG": "false",
+        "APP_MAINTENANCE_DRIVER": "cache",
+        "BROADCAST_CONNECTION": "log",
+        "LOG_CHANNEL": "stderr",
+        "LOG_LEVEL": "error",
+        "MAIL_MAILER": "log",
+        "SESSION_DRIVER": "database",
+        "SESSION_SECURE_COOKIE": "true",
+        "CACHE_STORE": "database",
+        "QUEUE_CONNECTION": "sync",
+        "MATERIALS_DISK": "s3",
+        "AWS_USE_PATH_STYLE_ENDPOINT": "true",
+        "AWS_BUCKET": "teaching-materials",
+        "AWS_DEFAULT_REGION": "ap-northeast-1",
+        "LARAVEL_STORAGE_PATH": "/tmp/storage",
+        "VIEW_COMPILED_PATH": "/tmp/storage/framework/views",
+        "VERCEL_PHP_DOCROOT": "public",
+        "PHP_CLI_SERVER_WORKERS": "4"
+    }
+}

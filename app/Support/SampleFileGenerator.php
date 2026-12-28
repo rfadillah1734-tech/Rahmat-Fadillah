@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\TeachingMaterial;
 use Illuminate\Support\Facades\Storage;
 
 class SampleFileGenerator
@@ -11,9 +12,9 @@ class SampleFileGenerator
         string $title,
         string $author,
         string $description = '',
-        string $disk = 'local',
+        ?string $disk = null,
     ): int {
-        $storage = Storage::disk($disk);
+        $storage = Storage::disk($disk ?? TeachingMaterial::fileDisk());
 
         if (! $storage->exists($path)) {
             $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
@@ -81,7 +82,7 @@ class SampleFileGenerator
             $pdf .= sprintf("%010d 00000 n \n", $offsets[$i]);
         }
 
-        $pdf .= "trailer << /Size ".(count($objects) + 1)." /Root 1 0 R >>\n";
+        $pdf .= 'trailer << /Size '.(count($objects) + 1)." /Root 1 0 R >>\n";
         $pdf .= "startxref\n{$xrefOffset}\n%%EOF\n";
 
         return $pdf;

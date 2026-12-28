@@ -89,7 +89,7 @@ class TeachingMaterialController extends Controller
             ->where('slug', $slug)
             ->firstOrFail();
 
-        $disk = Storage::disk(TeachingMaterial::FILE_DISK);
+        $disk = Storage::disk(TeachingMaterial::fileDisk());
         abort_unless($disk->exists($material->file_path), 404);
 
         $material->increment('download_count');

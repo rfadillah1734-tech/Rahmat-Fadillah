@@ -22,7 +22,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 ])]
 class TeachingMaterial extends Model
 {
-    public const FILE_DISK = 'local';
+    public static function fileDisk(): string
+    {
+        return (string) config('filesystems.materials_disk', 'local');
+    }
 
     /** @var array<string, string> */
     public const TYPES = [

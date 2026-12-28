@@ -135,6 +135,7 @@ class TeachingMaterialSeeder extends Seeder
                 $item['title'],
                 $item['author'],
                 $item['description'],
+                TeachingMaterial::fileDisk(),
             );
 
             TeachingMaterial::query()->updateOrCreate(
