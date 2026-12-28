@@ -21,7 +21,7 @@ class ExampleTest extends TestCase
         $response->assertSee('Jadwal Pengisian KRS Semester Genap 2026/2027');
         $response->assertSee('S1 Pendidikan Teknologi Informasi');
         $response->assertSee('Perpustakaan Pusat');
-        $response->assertSee('Asesmen Diagnostik Pragmatik dan Wacana Akademik');
+        $response->assertSee('Asesmen Sumatif Penulisan Artikel Ilmiah');
         $response->assertDontSee('Draf Modul Evaluasi Pembelajaran Digital');
     }
 }

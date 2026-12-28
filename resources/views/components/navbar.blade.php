@@ -48,7 +48,7 @@
 
         <div class="hidden lg:flex items-center gap-gutter-sm shrink-0">
             <a
-                href="{{ route('home') }}#login-admin"
+                href="{{ route('login') }}"
                 class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded border border-light-outline-variant bg-light-surface text-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
             >
                 <x-icon name="admin_panel_settings" class="w-[18px] h-[18px]" />
@@ -101,7 +101,7 @@
         @endforeach
 
         <a
-            href="{{ route('home') }}#login-admin"
+            href="{{ route('login') }}"
             @click="open = false"
             class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] rounded bg-light-primary text-light-on-primary hover:bg-light-tertiary font-label text-label-lg mt-gutter-xs transition-colors duration-state-change ease-state-change"
         >

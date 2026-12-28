@@ -15,12 +15,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $adminPassword = env('ADMIN_PASSWORD');
+        $adminPassword = config('admin.password');
         if (is_string($adminPassword) && $adminPassword !== '') {
             User::query()->updateOrCreate(
-                ['email' => env('ADMIN_EMAIL', 'admin@universitaspendidikan.ac.id')],
+                ['email' => config('admin.email')],
                 [
-                    'name' => env('ADMIN_NAME', 'Admin Akademik'),
+                    'name' => config('admin.name'),
                     'password' => $adminPassword,
                 ],
             );

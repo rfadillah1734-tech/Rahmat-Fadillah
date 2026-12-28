@@ -22,6 +22,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 ])]
 class TeachingMaterial extends Model
 {
+    public const FILE_DISK = 'local';
+
     /** @var array<string, string> */
     public const TYPES = [
         'rpp' => 'RPP',
