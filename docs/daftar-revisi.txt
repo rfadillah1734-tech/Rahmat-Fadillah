@@ -1,0 +1,15 @@
+DAFTAR REVISI DESAIN (Google Stitch)
+
+Revisi 1 - Tampilan mobile
+- Navbar menjadi menu hamburger
+- Kartu menjadi satu kolom
+- Filter bisa dibuka-tutup
+- Tombol diperbesar (minimal 44 px)
+
+Revisi 2 - Keterbacaan
+- Kontras teks diperkuat
+- Jarak antarbagian diseragamkan
+- Label jenis berkas pada kartu
+- Tampilan "data tidak ditemukan"
+- "Menunggu Verifikasi" diganti "Draf"
+- Tautan lupa kata sandi dihapus
