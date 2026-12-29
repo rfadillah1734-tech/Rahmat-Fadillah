@@ -12,8 +12,8 @@
 
             <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">{{ $item->title }}</h1>
 
-            @if ($item->image_path)
-                <img src="{{ asset($item->image_path) }}" alt="{{ $item->title }}" class="w-full aspect-video object-cover rounded-xl border border-light-outline-variant">
+            @if ($item instanceof \App\Models\News && $item->imageUrl())
+                <img src="{{ $item->imageUrl() }}" alt="{{ $item->title }}" class="w-full aspect-video object-cover rounded-xl border border-light-outline-variant">
             @endif
 
             <div class="font-body text-body-md lg:text-body-lg text-light-on-surface max-w-prose whitespace-pre-line break-words">{{ $item->body }}</div>

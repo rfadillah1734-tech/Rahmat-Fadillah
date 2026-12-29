@@ -51,8 +51,8 @@
                             $url = route($isNews ? 'news.show' : 'announcements.show', $item->slug);
                         @endphp
                         <article class="flex flex-col rounded-lg border border-light-outline-variant bg-light-surface overflow-hidden shadow-sm">
-                            @if ($isNews && $item->image_path)
-                                <img src="{{ asset($item->image_path) }}" alt="{{ $item->title }}" class="w-full h-48 object-cover">
+                            @if ($isNews && $item->imageUrl())
+                                <img src="{{ $item->imageUrl() }}" alt="{{ $item->title }}" class="w-full h-48 object-cover">
                             @endif
 
                             <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">

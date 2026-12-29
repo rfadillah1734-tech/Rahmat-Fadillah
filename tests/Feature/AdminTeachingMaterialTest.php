@@ -84,7 +84,7 @@ class AdminTeachingMaterialTest extends TestCase
             'description' => 'Deskripsi uji',
             'is_published' => '1',
             'file' => $this->fakeUpload('modul.pdf', 'pdf'),
-        ])->assertRedirect(route('admin.dashboard'))->assertSessionHas('status');
+        ])->assertRedirect(route('admin.materials.index'))->assertSessionHas('status');
 
         $material = TeachingMaterial::query()->where('slug', 'modul-ajar-statistika-pendidikan')->firstOrFail();
         $this->assertTrue($material->is_published);
@@ -101,7 +101,7 @@ class AdminTeachingMaterialTest extends TestCase
             'semester' => 4,
             'author' => 'Dr. Ratna Sari, M.Pd.',
             'is_published' => '0',
-        ])->assertRedirect(route('admin.dashboard'));
+        ])->assertRedirect(route('admin.materials.index'));
 
         $material->refresh();
         $this->assertSame('Modul Ajar Statistika Pendidikan Revisi', $material->title);
@@ -120,7 +120,7 @@ class AdminTeachingMaterialTest extends TestCase
             'author' => $material->author,
             'is_published' => '1',
             'file' => $this->fakeUpload('asesmen.docx', 'docx'),
-        ])->assertRedirect(route('admin.dashboard'));
+        ])->assertRedirect(route('admin.materials.index'));
 
         $material->refresh();
         $this->assertNotSame($oldPath, $material->file_path);
@@ -129,7 +129,7 @@ class AdminTeachingMaterialTest extends TestCase
 
         $newPath = $material->file_path;
         $this->delete(route('admin.materials.destroy', $material))
-            ->assertRedirect(route('admin.dashboard'));
+            ->assertRedirect(route('admin.materials.index'));
 
         $this->assertDatabaseMissing('teaching_materials', ['id' => $material->id]);
         Storage::disk(TeachingMaterial::fileDisk())->assertMissing($newPath);

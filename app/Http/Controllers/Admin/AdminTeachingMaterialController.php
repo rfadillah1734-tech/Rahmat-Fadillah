@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\TeachingMaterialRequest;
+use App\Models\Announcement;
+use App\Models\Facility;
+use App\Models\News;
 use App\Models\StudyProgram;
 use App\Models\TeachingMaterial;
 use Illuminate\Contracts\View\View;
@@ -13,9 +16,32 @@ use Illuminate\Support\Str;
 
 class AdminTeachingMaterialController extends Controller
 {
+    public function dashboard(): View
+    {
+        $materials = TeachingMaterial::query()
+            ->with('studyProgram')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->limit(5)
+            ->get();
+
+        return view('admin.dashboard', [
+            'materials' => $materials,
+            'stats' => [
+                'totalMaterials' => TeachingMaterial::query()->count(),
+                'totalDownloads' => (int) TeachingMaterial::query()->sum('download_count'),
+                'studyPrograms' => StudyProgram::query()->count(),
+                'drafts' => TeachingMaterial::query()->where('is_published', false)->count(),
+                'news' => News::query()->count(),
+                'announcements' => Announcement::query()->count(),
+                'facilities' => Facility::query()->count(),
+            ],
+        ]);
+    }
+
     public function index(): View
     {
-        return view('admin.dashboard', $this->viewData());
+        return view('admin.materials.index', $this->viewData());
     }
 
     public function create(): View
@@ -47,13 +73,13 @@ class AdminTeachingMaterialController extends Controller
             'is_published' => $request->boolean('is_published'),
         ]);
 
-        return redirect()->route('admin.dashboard')
+        return redirect()->route('admin.materials.index')
             ->with('status', 'Perangkat ajar berhasil ditambahkan.');
     }
 
     public function edit(TeachingMaterial $material): View
     {
-        return view('admin.dashboard', $this->viewData($material));
+        return view('admin.materials.index', $this->viewData($material));
     }
 
     public function update(TeachingMaterialRequest $request, TeachingMaterial $material): RedirectResponse
@@ -88,7 +114,7 @@ class AdminTeachingMaterialController extends Controller
             Storage::disk(TeachingMaterial::fileDisk())->delete($oldPath);
         }
 
-        return redirect()->route('admin.dashboard')
+        return redirect()->route('admin.materials.index')
             ->with('status', 'Perangkat ajar berhasil diperbarui.');
     }
 
@@ -98,7 +124,7 @@ class AdminTeachingMaterialController extends Controller
         $material->delete();
         Storage::disk(TeachingMaterial::fileDisk())->delete($path);
 
-        return redirect()->route('admin.dashboard')
+        return redirect()->route('admin.materials.index')
             ->with('status', 'Perangkat ajar berhasil dihapus.');
     }
 
@@ -119,12 +145,6 @@ class AdminTeachingMaterialController extends Controller
             'editingMaterial' => $editingMaterial,
             'studyPrograms' => StudyProgram::query()->orderBy('name')->get(),
             'types' => TeachingMaterial::TYPES,
-            'stats' => [
-                'totalMaterials' => TeachingMaterial::query()->count(),
-                'totalDownloads' => (int) TeachingMaterial::query()->sum('download_count'),
-                'studyPrograms' => StudyProgram::query()->count(),
-                'drafts' => TeachingMaterial::query()->where('is_published', false)->count(),
-            ],
         ];
     }
 

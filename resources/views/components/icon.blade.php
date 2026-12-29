@@ -216,4 +216,32 @@
             <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/>
         </svg>
         @break
+
+    @case('newspaper')
+        <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6a2 2 0 0 1 2-2h12v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V6Z"/>
+            <path d="M18 4h2v14a2 2 0 0 1-2 2M8 8h6M8 12h6M8 16h3"/>
+        </svg>
+        @break
+
+    @case('campaign')
+        <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11v2a2 2 0 0 0 2 2h1l3 4v-4h2l7 3V6l-7 3H5a2 2 0 0 0-2 2Z"/>
+            <path d="M16 9v6m3-7a4 4 0 0 1 0 8"/>
+        </svg>
+        @break
+
+    @case('apartment')
+        <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 21h18M6 21V7l6-4 6 4v14"/>
+            <path d="M9 10h.01M12 10h.01M15 10h.01M9 14h.01M12 14h.01M15 14h.01M10 21v-3h4v3"/>
+        </svg>
+        @break
+
+    @case('edit_note')
+        <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 20h4l10.2-10.2a1 1 0 0 0 0-1.4l-2.6-2.6a1 1 0 0 0-1.4 0L4 16v4Z"/>
+            <path d="m12.5 7.5 4 4M4 12h5M4 8h5"/>
+        </svg>
+        @break
 @endswitch

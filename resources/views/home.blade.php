@@ -203,10 +203,10 @@
     <section id="fasilitas" class="py-section-sm lg:py-section-lg bg-light-surface-container-low">
         <div class="max-w-7xl mx-auto px-page-mobile lg:px-page-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
             <div class="lg:col-span-6">
-                @if ($featuredFacility?->image_path)
+                @if ($featuredFacility?->imageUrl())
                     <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface shadow-sm">
                         <img
-                            src="{{ asset($featuredFacility->image_path) }}"
+                            src="{{ $featuredFacility->imageUrl() }}"
                             alt="{{ $featuredFacility->name }}"
                             class="w-full aspect-video object-cover"
                         >

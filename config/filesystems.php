@@ -16,6 +16,7 @@ return [
     'default' => env('FILESYSTEM_DISK', 'local'),
 
     'materials_disk' => env('MATERIALS_DISK', 'local'),
+    'images_disk' => env('IMAGES_DISK', env('MATERIALS_DISK', 'public')),
 
     /*
     |--------------------------------------------------------------------------

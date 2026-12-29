@@ -1,9 +1,9 @@
 @props(['news', 'featured' => false])
 
 <article {{ $attributes->merge(['class' => 'flex flex-col rounded-lg border border-light-outline-variant bg-light-surface overflow-hidden shadow-sm h-full']) }}>
-    @if ($featured && $news->image_path)
+    @if ($featured && $news->imageUrl())
         <img
-            src="{{ asset($news->image_path) }}"
+            src="{{ $news->imageUrl() }}"
             alt="{{ $news->title }}"
             class="w-full h-48 sm:h-56 object-cover"
         >
