@@ -17,7 +17,7 @@
                 <li><a href="{{ route('home') }}" class="font-body text-body-md text-light-on-primary hover:underline">Beranda</a></li>
                 <li><a href="{{ route('home') }}#program-studi" class="font-body text-body-md text-light-on-primary hover:underline">Program Studi</a></li>
                 <li><a href="{{ route('home') }}#fasilitas" class="font-body text-body-md text-light-on-primary hover:underline">Fasilitas Kampus</a></li>
-                <li><a href="{{ route('home') }}#berita-pengumuman" class="font-body text-body-md text-light-on-primary hover:underline">Berita &amp; Pengumuman</a></li>
+                <li><a href="{{ route('news.index') }}" class="font-body text-body-md text-light-on-primary hover:underline">Berita &amp; Pengumuman</a></li>
             </ul>
         </div>
 

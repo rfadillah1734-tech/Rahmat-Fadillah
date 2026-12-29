@@ -1,7 +1,7 @@
 @props(['announcement', 'highlight' => false])
 
 <a
-    href="#berita-pengumuman"
+    href="{{ route('announcements.show', $announcement->slug) }}"
     {{ $attributes->merge(['class' => 'flex flex-col gap-gutter-xs p-gutter-md sm:p-gutter-lg rounded-lg border border-light-outline-variant bg-light-surface hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change']) }}
 >
     <div class="flex items-center justify-between gap-gutter-sm">

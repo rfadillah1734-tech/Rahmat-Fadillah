@@ -108,7 +108,7 @@
                         <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Berita Terkini</h2>
                         <p class="font-body text-body-md text-light-on-surface-variant">Kabar kegiatan akademik, riset, dan kemahasiswaan terbaru.</p>
                     </div>
-                    <a href="#berita-pengumuman" class="font-label text-label-lg text-light-primary hover:underline shrink-0">Semua Berita</a>
+                    <a href="{{ route('news.index', ['jenis' => 'berita']) }}" class="font-label text-label-lg text-light-primary hover:underline shrink-0">Semua Berita</a>
                 </div>
 
                 @if ($featuredNews)
@@ -134,7 +134,7 @@
                         <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Pengumuman</h2>
                         <p class="font-body text-body-md text-light-on-surface-variant">Informasi resmi kalender dan administrasi kampus.</p>
                     </div>
-                    <a href="#berita-pengumuman" class="font-label text-label-lg text-light-primary hover:underline shrink-0">Arsip</a>
+                    <a href="{{ route('news.index', ['jenis' => 'pengumuman']) }}" class="font-label text-label-lg text-light-primary hover:underline shrink-0">Arsip</a>
                 </div>
 
                 <div class="flex flex-col gap-gutter-md">

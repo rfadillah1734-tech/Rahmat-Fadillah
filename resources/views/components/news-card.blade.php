@@ -17,7 +17,7 @@
                 'font-headline text-headline-sm' => $featured,
                 'font-title text-title-md' => ! $featured,
             ])>
-                {{ $news->title }}
+                <a href="{{ route('news.show', $news->slug) }}" class="hover:underline">{{ $news->title }}</a>
             </h3>
         </header>
         <p class="font-body text-body-md text-light-on-surface-variant text-pretty">

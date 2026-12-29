@@ -5,7 +5,7 @@
         ['key' => 'home', 'label' => 'Beranda', 'href' => route('home')],
         ['key' => 'study-programs', 'label' => 'Program Studi', 'href' => route('home').'#program-studi'],
         ['key' => 'materials', 'label' => 'Repositori Ajar', 'href' => route('materials.index')],
-        ['key' => 'news', 'label' => 'Berita & Pengumuman', 'href' => route('home').'#berita-pengumuman'],
+        ['key' => 'news', 'label' => 'Berita & Pengumuman', 'href' => route('news.index')],
         ['key' => 'facilities', 'label' => 'Fasilitas', 'href' => route('home').'#fasilitas'],
     ];
 @endphp
